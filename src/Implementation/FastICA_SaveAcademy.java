@@ -425,11 +425,19 @@ public class FastICA_SaveAcademy {
 
     public double[] independentArrayMethod(double[][] independentArr) {
 
+        // 각 열의 계산 결과를 저장할 배열을 생성합니다.
         double[] independentArray = new double[independentArr[0].length];
+
+        // 각 열을 순차적으로 탐색하여 독립적으로 계산합니다.
         for (int independentCol = 0; independentCol < independentArray.length; independentCol++) {
+
+            // 현재 열의 첫 번째 값을 최솟값으로 초기화합니다.
             double independentMin = independentArr[0][independentCol];
+
+            // 현재 열의 최댓값을 최솟값과 동일한 값으로 초기화합니다.
             double independentMax = independentMin;
 
+            // 16번 인덱스부터 순차적으로 탐색합니다.
             for (int independentRow = 16; independentRow < independentArr.length; independentRow++) {
                 double independentValue = independentArr[independentRow][independentCol];
                 independentMin = Math.min(independentMin, independentValue);
@@ -439,6 +447,7 @@ public class FastICA_SaveAcademy {
             independentArray[independentCol] = independentMax - independentMin;
         }
 
+        // 각 열에 대해 계산된 결과 배열을 반환합니다.
         return independentArray;
     }
 
