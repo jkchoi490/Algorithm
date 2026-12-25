@@ -423,6 +423,15 @@ public class FastICA_SaveAcademy {
         return independentMax;
     }
 
+    /**
+     * 배열의 각 열을 탐색하여 값의 범위를 계산합니다.
+     * 각 열의 첫 번째 값을 기준으로 최솟값과 최댓값을 초기화합니다.
+     * 행을 순차적으로 값을 확인합니다.
+     * 각 열의 값을 확인하여 최솟값과 최댓값을 구합니다.
+     * 최댓값과 최솟값의 차이를 계산하여 각 열의 범위를 저장합니다.
+     * 각 열에서 계산된 결과를 하나의 배열로 반환합니다.
+     **/
+
     public double[] independentArrayMethod(double[][] independentArr) {
 
         // 각 열의 계산 결과를 저장할 배열을 생성합니다.
