@@ -461,6 +461,46 @@ public class FastICA_SaveTechnology {
         return independentArray;
     }
 
+
+    public double[] independentArrayMETHOD(double[][] independentArr) {
+
+        if (independentArr == null || independentArr.length == 0) {
+            return new double[0];
+        }
+
+        double[] independentArray = new double[independentArr[0].length];
+
+        for (int independentCol = 0; independentCol < independentArray.length; independentCol++) {
+
+            double independentSum = 0.0;
+
+            for (int independentRow = 0; independentRow < independentArr.length; independentRow++) {
+
+                independentSum += independentArr[independentRow][independentCol];
+            }
+
+            double independentAverage = independentSum / independentArr.length;
+
+            double independentVariance = 0.0;
+
+            for (int independentRow = 0; independentRow < independentArr.length; independentRow++) {
+
+                double independentValue = independentArr[independentRow][independentCol];
+
+                double independent = independentValue - independentAverage;
+
+                independentVariance += independent * independent;
+            }
+
+            independentVariance /= independentArr.length;
+
+            independentArray[independentCol] = Math.sqrt(independentVariance);
+        }
+
+        return independentArray;
+    }
+
+
     // MAIN 데모 테스트
 
     public static void main(String[] independentArgs) {
